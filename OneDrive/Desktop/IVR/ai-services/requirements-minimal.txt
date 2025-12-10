@@ -1,0 +1,16 @@
+fastapi==0.108.0
+uvicorn==0.25.0
+python-multipart==0.0.6
+pydantic==2.5.2
+
+# Translation
+googletrans==4.0.0rc1
+langdetect==1.0.9
+
+# Text-to-Speech
+gTTS==2.5.0
+
+# Utilities
+python-dotenv==1.0.0
+requests==2.31.0
+aiofiles==23.2.1

@@ -1,0 +1,14 @@
+﻿EXOTEL CONFIGURATION URLS
+=========================
+
+Main URL (Incoming Call):
+https://citysamadhan2025.loca.lt/api/v1/ivr/exotel/incoming-call
+
+Status Callback URL:
+https://citysamadhan2025.loca.lt/api/v1/ivr/exotel/status-callback
+
+Method: POST
+Phone Number: 080-473-62643
+
+Backend: http://localhost:5000
+Frontend: http://localhost:3001

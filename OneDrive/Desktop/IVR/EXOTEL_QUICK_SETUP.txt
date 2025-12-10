@@ -1,0 +1,98 @@
+╔═══════════════════════════════════════════════════════════════════════╗
+║                   EXOTEL DASHBOARD CONFIGURATION                        ║
+║                          (Final Step)                                   ║
+╚═══════════════════════════════════════════════════════════════════════╝
+
+📍 URL TO OPEN: https://my.exotel.com/
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+STEP 1: LOGIN
+━━━━━━━━━━━━━
+Credentials ready karo:
+  • API Key: 5963780429dd6524d72bc6778bd4a8764de162019bb844a3
+  • API Token: 29765fdcfcfa2a3590650dd94cdd1893bd85b2b809398e0e
+  • SID: studentproject3
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+STEP 2: CREATE APPBIZLOGIC
+━━━━━━━━━━━━━━━━━━━━━━━━━
+Dashboard mein jao:
+  1. Left sidebar me "AppBizLogic" pe click karo
+  2. "Create New AppBizLogic" button dabao
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+STEP 3: FILL THE FORM
+━━━━━━━━━━━━━━━━━━━━
+
+┌─────────────────────────────────────────────────────────────────┐
+│ App Name:          CitySamadhan IVR                             │
+├─────────────────────────────────────────────────────────────────┤
+│ Appid:             citysamadhan_ivr_001                         │
+├─────────────────────────────────────────────────────────────────┤
+│ URL:               https://citysamadhan2025.loca.lt/api/v1/ivr/ │
+│                    exotel/incoming-call                         │
+├─────────────────────────────────────────────────────────────────┤
+│ Fallback URL:      https://citysamadhan2025.loca.lt/api/v1/ivr/ │
+│                    exotel/incoming-call                         │
+├─────────────────────────────────────────────────────────────────┤
+│ Status Callback:   https://citysamadhan2025.loca.lt/api/v1/ivr/ │
+│                    exotel/status-callback                       │
+├─────────────────────────────────────────────────────────────────┤
+│ Method:            POST     (select from dropdown)              │
+└─────────────────────────────────────────────────────────────────┘
+
+Click "Save" button!
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+STEP 4: LINK TO EXOPHONE NUMBER
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  1. Left sidebar me "Exophones" pe click karo
+  2. Apna number dhundo: 080-473-62643
+  3. "Configure" ya "Edit" button dabao
+  4. "Connect to" dropdown me select karo: "CitySamadhan IVR"
+  5. "Save Configuration" button dabao
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+✅ DONE! NOW TEST:
+━━━━━━━━━━━━━━━━
+
+📞 Call karo: 080-473-62643
+
+Ye sunai dega:
+  "सिटी समाधान में आपका स्वागत है।
+   हिंदी के लिए 1 दबाएं।
+   अंग्रेजी के लिए 2 दबाएं।
+   बंगाली के लिए 3 दबाएं..."
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🐛 TROUBLESHOOTING:
+
+Problem: "Invalid URL" error
+Solution: Copy-paste URL carefully, no extra spaces
+
+Problem: "AppBizLogic not found"
+Solution: Make sure you saved the AppBizLogic first
+
+Problem: "Call connects but no voice"
+Solution: 
+  1. Check backend running: http://localhost:5000/health
+  2. Check LocalTunnel window is open
+  3. Try calling again after 30 seconds
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🎉 SYSTEM COMPLETE!
+
+Backend:    ✅ Running on port 5000
+Frontend:   ✅ Running on port 3001  
+MongoDB:    ✅ Running on port 27017
+Tunnel:     ✅ Running (citysamadhan2025.loca.lt)
+Exotel:     ⏳ Configure karo (2 minutes)
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━

@@ -1,0 +1,114 @@
+version: '3.8'
+
+services:
+  # MongoDB Database
+  mongodb:
+    image: mongo:7.0
+    container_name: citysamadhan-mongodb
+    restart: always
+    ports:
+      - "27017:27017"
+    environment:
+      MONGO_INITDB_ROOT_USERNAME: admin
+      MONGO_INITDB_ROOT_PASSWORD: citysamadhan123
+      MONGO_INITDB_DATABASE: citysamadhan
+    volumes:
+      - mongodb_data:/data/db
+    networks:
+      - citysamadhan-network
+
+  # Redis Cache
+  redis:
+    image: redis:7-alpine
+    container_name: citysamadhan-redis
+    restart: always
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis_data:/data
+    networks:
+      - citysamadhan-network
+
+  # Backend API
+  backend:
+    build:
+      context: ./backend
+      dockerfile: ../infrastructure/docker/Dockerfile.backend
+    container_name: citysamadhan-backend
+    restart: always
+    ports:
+      - "5000:5000"
+    environment:
+      NODE_ENV: production
+      MONGODB_URI: mongodb://admin:citysamadhan123@mongodb:27017/citysamadhan?authSource=admin
+      REDIS_HOST: redis
+      REDIS_PORT: 6379
+      AI_SERVICE_URL: http://ai-service:8000
+    depends_on:
+      - mongodb
+      - redis
+      - ai-service
+    volumes:
+      - ./backend:/app
+      - /app/node_modules
+    networks:
+      - citysamadhan-network
+
+  # AI/ML Services
+  ai-service:
+    build:
+      context: ./ai-services
+      dockerfile: ../infrastructure/docker/Dockerfile.ai
+    container_name: citysamadhan-ai
+    restart: always
+    ports:
+      - "8000:8000"
+    environment:
+      PYTHONUNBUFFERED: 1
+    volumes:
+      - ./ai-services:/app
+    networks:
+      - citysamadhan-network
+
+  # Admin Dashboard
+  admin-dashboard:
+    build:
+      context: ./frontend/admin-dashboard
+      dockerfile: ../../infrastructure/docker/Dockerfile.admin
+    container_name: citysamadhan-admin
+    restart: always
+    ports:
+      - "3001:3000"
+    environment:
+      NEXT_PUBLIC_API_URL: http://localhost:5000/api/v1
+    depends_on:
+      - backend
+    networks:
+      - citysamadhan-network
+
+  # Nginx Reverse Proxy (Optional)
+  nginx:
+    image: nginx:alpine
+    container_name: citysamadhan-nginx
+    restart: always
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./infrastructure/nginx/nginx.conf:/etc/nginx/nginx.conf
+      - ./infrastructure/nginx/ssl:/etc/nginx/ssl
+    depends_on:
+      - backend
+      - admin-dashboard
+    networks:
+      - citysamadhan-network
+
+volumes:
+  mongodb_data:
+    driver: local
+  redis_data:
+    driver: local
+
+networks:
+  citysamadhan-network:
+    driver: bridge
